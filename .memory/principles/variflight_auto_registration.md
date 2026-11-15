@@ -8,10 +8,10 @@ tags: ["variflight", "API", "key-rotation", "automation", "registration", "email
 
 # 飞常准 (Variflight) API 自动化注册与 Key 提取规范
 
-## 1. 基础规范
+## 1. 基础前置
 
-- **邮箱与转发机制**：遵循通用规范 [email_auto_registration.md](.memory/principles/email_auto_registration.md)（邮箱格式：`vik-variflight-{word1}-{word2}@${AGENT_EMAIL_DOMAIN}`）。
-- **额度属性**：飞常准开放平台 (`https://ai.variflight.com/`) 新账号默认赠送 50 元初始体验额度。
+- **邮箱与收信通道**：使用 `vik-variflight-{word1}-{word2}@${AGENT_EMAIL_DOMAIN}` 收取激活邮件；激活邮件由入站邮件通道直读（具体实现随部署环境而定）。
+- **额度属性**：飞常准开放平台 (`https://ai.variflight.com/`) 新账号默认赠送 50 元初始体验额度（5000 分，有效期 30 天）。
 
 ## 2. 飞常准专属 API 注册与 Key 派生流程
 
@@ -20,9 +20,9 @@ tags: ["variflight", "API", "key-rotation", "automation", "registration", "email
    - Content-Type: `application/json`
    - Body: `{"username": "vik_xxx_2026", "email": "vik-variflight-xxx-yyy@${AGENT_EMAIL_DOMAIN}", "password": "{your_password}", "phone": "", "company_name": ""}`
 
-2. **激活链接提取（环境适配与非阻塞降级）**
-   - **GUI 自动化**：在 Local Mode 下使用 `chrome-devtools` MCP 连接 Chrome 读取邮箱自动提取激活链接/Code（如 `code=bb475211`）。
-   - **非阻塞降级**：若处于无 GUI 环境（如 Stateless Cloud 节点），此步骤**非强阻断点**，可降级为半自动协作——由用户在邮箱中将收到的激活链接/Code 复制提供给 Agent，继续完成后续接口调用。
+2. **激活 Code 提取**
+   - 首选通过入站邮件通道直读激活邮件，从链接中提取 `code` 参数。
+   - 无直读权限时的兜底：Local Mode 用 `chrome-devtools` MCP 读邮箱；Cloud 节点由用户转发激活链接或 `code`。
 
 3. **账号接口激活**
    - 请求：`GET https://ai.variflight.com/api/v1/platform/auth/activate?email={email}&code={code}`
@@ -33,10 +33,11 @@ tags: ["variflight", "API", "key-rotation", "automation", "registration", "email
    - Body: `username={username}&password={password}`
    - 提取返回的 `access_token`。
 
-5. **API Key 创建与归档**
+5. **API Key 创建、到账核验与归档**
    - 请求：`POST https://ai.variflight.com/api/v1/platform/api-keys/`
    - Headers: `Authorization: Bearer {access_token}`
-   - Body: `{"key_name": "Agent-Vik-Key"}`
+   - Body: `{"key_name": "Agent-Key"}`
+   - **异步到账等待**：体验金在激活后约 30 秒异步到账，刚激活立即调 MCP 接口会短暂返回 403；通过零消耗接口 `GET https://ai.variflight.com/api/v1/platform/auth/me` 确认 `total_balance > 0` 即可，勿调用付费数据端点探测。
    - 提取 46 位 API Key 并写入 [.memory/entities/variflight_api.md](.memory/entities/variflight_api.md) 备用池。
 
 ## 3. 脆弱性评估与降级机制

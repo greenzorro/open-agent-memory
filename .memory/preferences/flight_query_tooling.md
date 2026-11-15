@@ -18,8 +18,8 @@ tags: ["travel", "API", "automation", "航班", "机票", "特价机票", "飞�
 5. 无登录门槛，仅需API Key
 
 ## 场景分工与补充源
-- **常规航线、权威计划时刻、中转核实与舒适度**：使用飞常准 API（`.memory/entities/variflight_api.md`）
-- **开放式特价/低价目的地发现或节省飞常准付费额度**：使用同程程心 API `/flightResource`（支持仅传 `departure` + `lowPrice: true`，`.memory/entities/tongcheng_chengxin_api.md`）
+- **常规航线、直飞有无核验、权威计划时刻、中转核实与舒适度**：必须使用飞常准 API（`.memory/entities/variflight_api.md`）
+- **开放式特价/低价目的地发现与参考起步价**：可使用同程程心 API `/flightResource`（支持仅传 `departure` + `lowPrice: true`，`.memory/entities/tongcheng_chengxin_api.md`）；同程机票接口返回非全量精选结果，会遗漏支线航司直飞（如川航、昆航、藏航、首航等）及部分当日短转方案，**禁止以同程“无直飞”或“0 条结果”作为航线不存在或排除目的地的依据**
 
 ## 技术详情
 参见 `entities/variflight_api.md`、`entities/tongcheng_chengxin_api.md`

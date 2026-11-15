@@ -15,17 +15,14 @@ tags: ["API", "flight", "travel", "数据源"]
 - **控制台**: https://ai.variflight.com/keys
 
 ## 认证
-- **当前主 API Key**: `{your_api_key}` (`vik-variflight-{word1}-{word2}@${AGENT_EMAIL_DOMAIN}`，2026-10-06 注册)
+- **当前主 API Key**: `{your_api_key}` (`vik-variflight-{word1}-{word2}@${AGENT_EMAIL_DOMAIN}`，2026-11-15 注册)
 - **认证方式**: HTTP Header `X-VARIFLIGHT-KEY`
+- **零消耗查余额**: 登录控制台（`POST https://ai.variflight.com/api/v1/platform/auth/login`）后调用 `GET https://ai.variflight.com/api/v1/platform/auth/me`，返回 `grant_balance` / `recharge_balance` / `total_balance`（单位：分）及 `grant_expiry_schedule`（体验金有效期 30 天）；**不要通过调用 `mcp.variflight.com` 数据接口测余额**（200 响应按次扣费，例如 `futureAirportWeather` 单次扣 0.60 元）。
 
-### 备用 Key 池（已全自动注册并激活，各含 50 元初始额度）
-1. `{your_api_key}` (`vik-variflight-{word1}-{word2}@${AGENT_EMAIL_DOMAIN}`，2026-10-06)
-2. `{your_api_key}` (`vik-variflight-{word1}-{word2}@${AGENT_EMAIL_DOMAIN}`，2026-10-06)
-
-### 已耗尽 Key（2026-10-06 轻重双端点 403 确认，勿再使用）
-- `{your_api_key}`（原主 Key，2026-04 起用）
-- `{your_api_key}` (`vik-variflight-{word1}-{word2}@${AGENT_EMAIL_DOMAIN}`)
-- `{your_api_key}` (`vik-variflight-{word1}-{word2}@${AGENT_EMAIL_DOMAIN}`)
+### 备用 Key 池
+1. `{your_api_key}` (`vik-variflight-{word1}-{word2}@${AGENT_EMAIL_DOMAIN}`，2026-11-15 注册)
+2. `{your_api_key}` (`vik-variflight-{word1}-{word2}@${AGENT_EMAIL_DOMAIN}`，2026-11-15 注册)
+3. `{your_api_key}` (`vik-variflight-{word1}-{word2}@${AGENT_EMAIL_DOMAIN}`，2026-11-15 注册)
 
 ## 调用方式
 ```
@@ -74,7 +71,7 @@ HTTP 状态恒为 200，业务错误在 body 里：`{"code":200,"data":{"error":
 - 查具体时刻表优先用 `flights`；用 `transfer` 发现路线后，应用 `flights` 或 `flight` 核实每段计划时间
 
 ## 示例
-Key 取「认证」章节的当前主 Key；「已耗尽 Key」列表中的值一律 403。
+Key 取「认证」章节的当前主 Key。
 
 ```python
 import requests
