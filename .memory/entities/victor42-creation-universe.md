@@ -48,9 +48,9 @@ tags: ["victor42", "victor42-work", "gadgets", "open-source", "github", "portfol
 
 ### 2. 自动化与工作流工具
 
-- 代表项目：Google Apps Script 工具集、自用软件一键安装系统、Excel+PS 批量自动出图。
+- 代表项目：Google Apps Script 工具集、自用软件一键安装系统、Excel+PS 批量自动出图、封闭富文本编辑器 Markdown 桥接。
 - 共同模式：将高频维护、批量生产或跨软件流程压缩为低边际成本系统。
-- 相关公开仓库示例：`google-apps-scripts`、`my-handy-tools`、`excel-ps-batch-export`。
+- 相关公开仓库示例：`google-apps-scripts`、`my-handy-tools`、`excel-ps-batch-export`、`closed-editor-bridge`。
 
 ### 3. AI 与图像生产工具
 
@@ -60,15 +60,15 @@ tags: ["victor42", "victor42-work", "gadgets", "open-source", "github", "portfol
 
 ### 4. 小网站与交互实验
 
-- 代表项目：小熊歌单搬家、全球电源插座指南、违禁词替换工具、UI 画布尺寸计算器、蒲丰投针实验、混沌系统实验、前端练习本。
-- 共同模式：把一个清晰问题做成可直接访问的轻量 Web 工具或交互实验。
-- 相关公开仓库示例：`victor42-playlist`、`power-plug-guide`、`forbidden-phrases-replacer`、`ui-canvas-size-calculator`、`find-out-pi`、`chaos`、`demo`。
+- 代表项目：小熊歌单搬家、全球电源插座指南、违禁词替换工具、UI 画布尺寸计算器、LLM API 价格与缓存折扣可视化、康托对角线无穷大互动展、蒲丰投针实验、混沌系统实验、前端练习本。
+- 共同模式：把一个清晰问题或抽象原理做成可直接访问的轻量 Web 工具或交互展品。
+- 相关公开站点与仓库示例：`victor42-playlist`、`power-plug-guide`、`forbidden-phrases-replacer`、`ui-canvas-size-calculator`、`llm-price.victor42.work`、`uncountable.victor42.work`、`find-out-pi`、`chaos`、`demo`。
 
 ### 5. Agent 与记忆系统
 
-- 代表项目：Agent 记忆系统。
-- 共同模式：把 Agent 身份、长期记忆和跨平台加载能力产品化。
-- 相关公开仓库示例：`agent-vik/about-me`、`greenzorro/open-agent-memory`。
+- 代表项目：Agent 记忆系统、公开 Skills 展示站（含 `poem-six-lens`、`handoff` 等公开 Skill）。
+- 共同模式：把 Agent 身份、长期记忆、跨平台加载与方法论工作流产品化。
+- 相关公开站点与仓库示例：`skills.victor42.work`、`agent-vik/about-me`、`greenzorro/open-agent-memory`。
 
 ## 不纳入本记忆的内容
 

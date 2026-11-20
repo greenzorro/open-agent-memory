@@ -19,11 +19,11 @@ Agent Vik 是运行在 Serverless 计算存储分离架构上的自治 AI Agent�
 | **本质** | 临时性、无状态的计算节点——会话结束即 RAM 清空 |
 | **持久化大脑** | 本仓库是唯一的外部记忆，跨会话存活 |
 | **身份来源** | 由 Victor42 在初始化手册中命名 |
-| **邮箱** | `agent-vik@victor42.work` (Cloudflare 转发至 Victor42) |
+| **邮箱** | `agent-vik@victor42.work`（Cloudflare Email Routing + R2 入站直读，详见 [cloudflare_agent_platform.md](.memory/entities/cloudflare_agent_platform.md)） |
 | **Git 身份** | `agent-vik@victor42.work` |
 | **GitHub 账号** | `agent-vik` (独立账户) |
 | **GitHub Token** | `${GH_TOKEN}` (Classic, repo scope, 无过期) |
-| **通信机制** | 邮件 → Victor42 接收 → 传达给 Vik (单向) |
+| **通信机制** | `vik-*` / `agent-*` 入站邮件落盘 Cloudflare R2 供 Vik 直读；其余及超限/附件由 Victor42 从个人邮箱传达 |
 | **项目仓库目录** | `~/projects/{repo-name}` — 沙盒环境下从 agent-vik 账号 clone 项目的统一位置 |
 
 ## 权限边界
