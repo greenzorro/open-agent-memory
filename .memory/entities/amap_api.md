@@ -3,7 +3,7 @@ id: "mem-20260412-amap-api"
 type: "entity"
 env: "global"
 confidence: "high"
-tags: ["API", "map", "geography", "travel", "数据源", "POI", "地理编码"]
+tags: ["API", "map", "geography", "travel", "数据源", "POI", "地理编码", "地图", "高德", "高德地图", "amap", "路线规划", "导航", "定位"]
 ---
 
 # 高德地图 (Amap) Web服务API
@@ -11,6 +11,7 @@ tags: ["API", "map", "geography", "travel", "数据源", "POI", "地理编码"]
 ## 基本信息
 - **服务商**: 高德开放平台
 - **覆盖范围**: 中国大陆全境（含港澳，不含台湾详细地址）
+- **选型定位**: 中国大陆地理编码、POI、路线与地图查询首选高德，不走 OSM/Overpass 或 Google Maps。
 - **API 文档**: https://lbs.amap.com/api/webservice/guide/api/summary
 - **控制台**: https://console.amap.com
 

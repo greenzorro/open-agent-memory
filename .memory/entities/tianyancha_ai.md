@@ -3,7 +3,7 @@ id: "mem-20260813-tyca"
 type: "entity"
 env: "global"
 confidence: "high"
-tags: ["API", "tianyancha", "天眼查", "天眼AI", "企业", "工商", "尽调", "KYB", "公司查询", "数据源"]
+tags: ["API", "tianyancha", "天眼查", "天眼AI", "企业", "工商", "尽调", "KYB", "公司查询", "合作方", "供应商", "股权", "司法风险", "数据源"]
 ---
 
 # 天眼 AI（天眼查企业数据）
