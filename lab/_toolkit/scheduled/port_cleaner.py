@@ -19,6 +19,7 @@ except ImportError:
     send2trash = None
 from datetime import datetime
 from pathlib import Path
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils.basic import get_param_value
 
 DEFAULT_TTL_DAYS = 7

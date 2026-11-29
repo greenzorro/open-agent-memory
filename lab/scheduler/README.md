@@ -17,7 +17,7 @@ Three consequences worth knowing before deploying:
 | Task | Canonical location | Run by |
 |---|---|---|
 | Science briefing (daily, 06) | `lab/tasks/science_daily.md` | the shuttle session itself |
-| Port cleanup (daily, 07) | `lab/_toolkit/port_cleaner.py` | the shuttle session itself |
+| Port cleanup (daily, 07) | `lab/_toolkit/scheduled/port_cleaner.py` | the shuttle session itself |
 
 Both are executed inside the waking session. No background worker is involved.
 
