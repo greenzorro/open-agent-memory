@@ -1,6 +1,4 @@
 """
-File: api_email.py
-Project: routine
 Created: 2026-09-22
 Author: Victor Cheng
 Email: hi@victor42.work

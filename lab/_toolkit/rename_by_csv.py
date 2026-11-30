@@ -1,6 +1,4 @@
 """
-File: rename_by_csv.py
-Project: routine
 Created: 2024-01-16 10:34:07
 Author: Victor Cheng
 Email: hi@victor42.work

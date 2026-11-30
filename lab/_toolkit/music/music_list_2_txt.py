@@ -1,6 +1,4 @@
 """
-File: music_list_2_txt.py
-Project: routine
 Created: 2024-11-29 08:25:50
 Author: Victor Cheng
 Email: hi@victor42.work

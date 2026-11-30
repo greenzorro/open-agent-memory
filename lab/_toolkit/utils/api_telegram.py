@@ -1,6 +1,4 @@
 """
-File: api_telegram.py
-Project: routine
 Created: 2025-02-03
 Author: Victor Cheng
 Email: hi@victor42.work

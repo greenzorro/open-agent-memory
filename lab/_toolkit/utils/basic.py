@@ -1,6 +1,4 @@
 """
-File: basic.py
-Project: routine
 Created: 2024-11-05 12:57:35
 Author: Victor Cheng
 Email: hi@victor42.work

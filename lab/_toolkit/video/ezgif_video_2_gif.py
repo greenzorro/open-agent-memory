@@ -1,6 +1,4 @@
 """
-File: ezgif_video_2_gif.py
-Project: routine
 Created: 2026-02-24 03:22:57
 Author: Victor Cheng
 Email: hi@victor42.work

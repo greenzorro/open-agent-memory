@@ -1,6 +1,4 @@
 """
-File: browser_auto.py
-Project: routine
 Created: 2025-09-23
 Author: Victor Cheng
 Email: hi@victor42.work

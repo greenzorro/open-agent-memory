@@ -1,6 +1,4 @@
 """
-File: path.py
-Project: agent-workspace
 Created: 2024-11-02
 Author: Agent Vik
 Email: agent-vik@victor42.work

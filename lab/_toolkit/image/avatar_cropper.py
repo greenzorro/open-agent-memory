@@ -1,6 +1,4 @@
 """
-File: avatar_cropper.py
-Project: routine
 Created: 2026-03-23
 Author: Victor Cheng
 Email: hi@victor42.work

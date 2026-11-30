@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 """
-File: gist_sync.py
-Project: routine
 Created: 2026-08-18
 Author: Victor Cheng
 Email: hi@victor42.work

@@ -1,6 +1,4 @@
 """
-File: api_ai.py
-Project: routine
 Created: 2025-03-21 05:14:06
 Author: Victor Cheng
 Email: hi@victor42.work

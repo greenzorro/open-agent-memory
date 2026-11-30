@@ -1,6 +1,4 @@
 """
-File: dedup.py
-Project: routine
 Created: 2026-03-12 09:33:28
 Author: Victor Cheng
 Email: hi@victor42.work

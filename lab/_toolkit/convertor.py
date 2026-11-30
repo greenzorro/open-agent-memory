@@ -1,6 +1,4 @@
 """
-File: convertor.py
-Project: routine
 Created: 2025-11-01 10:24:26
 Author: Victor Cheng
 Email: hi@victor42.work

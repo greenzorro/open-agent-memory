@@ -1,6 +1,4 @@
 """
-File: image.py
-Project: routine
 Created: 2024-11-05 03:29:57
 Author: Victor Cheng
 Email: hi@victor42.work

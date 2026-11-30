@@ -1,6 +1,4 @@
 """
-File: port_cleaner.py
-Project: routine
 Created: 2026-04-16 21:00:00
 Author: Victor Cheng
 Email: hi@victor42.work

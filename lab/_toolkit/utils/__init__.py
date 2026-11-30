@@ -1,6 +1,4 @@
 """
-File: __init__.py
-Project: routine
 Created: 2024-11-05 10:34:36
 Author: Victor Cheng
 Email: hi@victor42.work

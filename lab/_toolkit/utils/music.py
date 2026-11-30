@@ -1,6 +1,4 @@
 """
-File: music.py
-Project: routine
 Created: 2024-11-05 12:41:38
 Author: Victor Cheng
 Email: hi@victor42.work
