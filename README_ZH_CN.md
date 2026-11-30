@@ -48,4 +48,4 @@ Fork 或 clone 这个仓库，把 `.memory/` 的内容换成你自己的。结�
 
 ---
 
-由 [Victor42](https://victor42.work/) 与 [Agent Vik](https://github.com/agent-vik/about-me) 创造
+Created by [Victor42](https://victor42.work/) & [Agent Vik](https://github.com/agent-vik/about-me)
