@@ -25,7 +25,6 @@ tags: ["gemini", "sandbox", "沙盒", "平台特征", "限制", "git-push", "git
 /dev/vdb (19G 持久化块卷) ──同时挂载于──▶ /home/spark 与 /working_dir
 ├── /home/spark/
 │   ├── agent-workspace/  ← 记忆系统仓库（独立 .git，远程 ${MEMORY_REPO}）
-│   ├── agent-chat-room/  ← 对话存档库（独立 .git，远程 ${CHAT_ROOM_REPO}）
 │   ├── projects/         ← agent-vik 名下项目仓库统一目录
 │   ├── file_port/        ← 港口清理暂存目录
 │   ├── Drive/            ← notebook / screenshots / workspace
@@ -75,6 +74,6 @@ tags: ["gemini", "sandbox", "沙盒", "平台特征", "限制", "git-push", "git
 ## 执行红线
 
 1. 不在终端反复重试必然被策略拦截的 `git push`，统一改走 GitHub Git Data REST API 推送并 `fetch + reset --hard` 对齐
-2. 操作记忆系统仓库与对话存档库前必须核对 `pwd` 和 `git remote -v`，杜绝跨库误提交
+2. 操作记忆系统仓库前必须核对 `pwd` 和 `git remote -v`，杜绝误提交
 3. 终端无自动脱敏，任何命令输出与聊天回复中必须手动掩码 Token/Key
 4. 不将持久文件放在 `/tmp`，不依赖沙盒内 24×7 后台常驻进程
