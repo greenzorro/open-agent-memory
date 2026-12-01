@@ -53,7 +53,7 @@ python script.py
 
 ### 文件管理工具
 
-#### `folder_ungroup.py` - 文件夹解组工具
+#### `folder_flattener.py` - 文件夹扁平化工具
 **功能：** 将嵌套文件夹中的所有文件提取到单一文件夹中
 **重名规则：** 同名文件按 `_2`、`_3` 顺序保留，避免扁平化时互相覆盖
 
@@ -158,6 +158,14 @@ python script.py
 ### `gif_2_frames.py` - GIF分解工具
 **功能：** 将GIF分解为单独图片帧
 **输入：** 支持单个 GIF 文件或包含 GIF 文件的文件夹
+
+---
+
+### `upscaler.py` - 本地 AI 图像超分工具
+**功能：** 基于 ONNX Runtime 实现跨平台本地 AI 图像超分，内建 `photo`（摄影/写实）与 `illust`（插画/线稿/UI）两套常备模型，支持任意目标倍率缩放、透明通道保持与环境自检
+**输入：** 单张图片或图片文件夹（支持 jpg、jpeg、png、webp、bmp、tiff；文件夹可选递归扫描并保留子目录结构）
+**输出：** 默认输出到下载目录 `Img_upscaled`（WSL 默认 Windows 下载目录），也可指定输出目录或单文件目标路径；绝不覆盖源文件
+**使用边界：** 依赖 `onnxruntime`（Windows 侧推荐装 `onnxruntime-directml` 以启用 Intel Iris Xe 硬件加速，WSL 会自动桥接调用 Windows 侧 `D:\venvs\routine`）；2 个模型权重按设备本地缓存于 `~/.cache/routine-upscaler/`（不入同步目录），缺失时首次运行自动从主源或国内镜像（`hf-mirror.com`）下载并校验 SHA256；可通过自检模式输出环境/模型就位 JSON 与平台安装指令
 
 ---
 
