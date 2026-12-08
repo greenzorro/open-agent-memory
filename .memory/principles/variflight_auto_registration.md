@@ -3,7 +3,7 @@ id: "mem-20260802-variflight-auto-reg"
 type: "principle"
 env: "global"
 confidence: "medium"
-tags: ["variflight", "API", "key-rotation", "automation", "registration", "email", "chrome-mcp", "GUI"]
+tags: ["variflight", "API", "key-rotation", "automation", "registration", "email", "browser", "GUI"]
 ---
 
 # 飞常准 (Variflight) API 自动化注册与 Key 提取规范
@@ -22,7 +22,7 @@ tags: ["variflight", "API", "key-rotation", "automation", "registration", "email
 
 2. **激活 Code 提取**
    - 首选通过入站邮件通道直读激活邮件，从链接中提取 `code` 参数。
-   - 无直读权限时的兜底：Local Mode 用 `chrome-devtools` MCP 读邮箱；Cloud 节点由用户转发激活链接或 `code`。
+   - 无直读权限时的兜底：Local Mode 通过浏览器自动化读邮箱；Cloud 节点由用户转发激活链接或 `code`。
 
 3. **账号接口激活**
    - 请求：`GET https://ai.variflight.com/api/v1/platform/auth/activate?email={email}&code={code}`
