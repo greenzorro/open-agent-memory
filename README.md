@@ -2,23 +2,23 @@
 
 # Agent OS: A Pluggable Memory System for Any Agent
 
-This repository is a lightweight, platform-agnostic **memory system for AI agents**. It keeps an agent's long-term memory as plain Markdown files inside a Git repository, so the memory outlives any single model, product, or session.
+A lightweight, platform-agnostic **memory system for AI agents**. It stores long-term memory as plain Markdown files in a Git repo, so your context stays yours across models, products, and sessions.
 
 ## Why memory
 
-Models keep getting smarter, but intelligence is not what makes an assistant *yours*. A model forgets you the moment its context window resets or the product swaps its backend. The thing that actually compounds — and that no vendor can hand you for free — is **memory about you**: your preferences, your standards, your projects, your way of working. This project makes that memory a standalone artifact you own, keep, and plug into whatever agent comes next.
+Models keep getting smarter, but intelligence is not what makes an assistant *yours*. Reset the context or switch backends, and the model forgets you. What actually compounds — and no vendor can give you out of the box — is **memory about you**: your preferences, standards, projects, and habits. This repo turns that memory into a standalone plain-text asset you own and plug into any agent.
 
 ## Core idea
 
 > Agent = Intelligence + Action + Memory + Proactivity
 
-Intelligence and action are increasingly commoditized. Memory is the only term that grows. This repository is that memory — deliberately minimal, plain text, and decoupled from every model and platform.
+Intelligence and action are becoming commodities. Memory is the only part that grows over time. This repo holds that memory — minimal, plain text, and independent of any model or platform.
 
 ## Design
 
-- **Three layers reduced to two.** OpenClaw's memory has an inner core (identity and rules), a middle layer (long-term knowledge), and an outer episodic layer (day-to-day chatter). Because modern agent products let you start a fresh conversation cheaply, the episodic layer is dropped. What remains is a read-only kernel plus a writable long-term store.
-- **Memory is scoped by environment.** Every memory carries an `env` tag (`global`, `local`, or `cloud`) so the same repository makes an agent behave correctly whether it runs in a local IDE or a stateless cloud sandbox.
-- **Self-evolution via `/learn`.** The agent abstracts a session's learnings into a new memory file, strips project-specific details, and writes it back — to disk locally, or by committing and pushing in the cloud.
+- **Three layers cut to two.** OpenClaw splits memory into an inner core (identity and rules), a middle layer (long-term knowledge), and an outer episodic layer (daily chatter). Starting a fresh chat is cheap now, so the episodic layer is dropped — leaving a read-only kernel and a writable long-term store.
+- **Scoped by environment.** Every memory has an `env` tag (`global`, `local`, or `cloud`), so the same repo works cleanly in both a local IDE and a stateless cloud sandbox.
+- **Self-updating via `/learn`.** After a session, the agent distills reusable takeaways, strips project-specific details, and writes them back — to disk locally, or via commit and push in the cloud.
 
 ## Repository layout
 
@@ -39,11 +39,36 @@ repository/
     └── <temporary_projects>/   # [READ/WRITE] ephemeral scratchpads
 ```
 
+## Built-in Data Sources
+
+`.memory/entities/` ships ready-to-call external data source specs (endpoints, rate limits, and known gotchas):
+
+| Domain | Data Source | Capability | Auth |
+|---|---|---|---|
+| Travel & Geo | [Amap](.memory/entities/amap_api.md) | Mainland China geocoding, POI search, and routing | Own Key |
+| Travel & Geo | [Variflight](.memory/entities/variflight_api.md) | Real-time flight status, schedules, and airfare | Own Key |
+| Travel & Geo | [Tongcheng Chengxin](.memory/entities/tongcheng_chengxin_api.md) | Trains, flights, coaches, hotels, and attractions | Anonymous Trial / Own Key |
+| Travel & Geo | [RollingGo Hotel](.memory/entities/rollinggo_hotel_api.md) | Global hotel search, room rates, and cancellation rules | Own Key |
+| Travel & Geo | [Ctrip Train](.memory/entities/train_query_ctrip.md) | Domestic China train availability and timetables | No Key |
+| Travel & Geo | [Open-Meteo](.memory/entities/open_meteo_api.md) | Global weather forecasts and geocoding | No Key |
+| Business & Macro | [Tianyancha AI](.memory/entities/tianyancha_ai.md) | Mainland China company registry, equity, and legal risk | Own Key |
+| Business & Macro | [SEC EDGAR](.memory/entities/sec_edgar_api.md) | US public company filings and standardized XBRL facts | No Key |
+| Business & Macro | [FRED](.memory/entities/fred_api.md) | Federal Reserve US and global macro time series | Own Key |
+| Business & Macro | [NBS China](.memory/entities/nbs_api.md) | China national, provincial, city, and CPI statistics | No Key |
+| Business & Macro | [World Bank](.memory/entities/world_bank_api.md) | Cross-country GDP, population, and inflation indicators | No Key |
+| Law, Research & Code | [Law-Star](.memory/entities/law_star_api.md) | Chinese statutes, judicial interpretations, and history | Own Key |
+| Law, Research & Code | [OpenAlex](.memory/entities/openalex_api.md) | Global scholarly papers, citations, and institutions | No Key / Own Key for Higher Quota |
+| Law, Research & Code | [arXiv](.memory/entities/arxiv_paper_access.md) | Preprint search, PDF download, and text extraction | No Key |
+| Law, Research & Code | [GitHub](.memory/entities/github_api.md) | Repo metadata, releases, source files, and issues/PRs | No Key / Token for Higher Quota |
+| Social & Life | [Zhihu](.memory/entities/zhihu_api.md) | Q&A, hot lists, and web-wide AI search | Own Key |
+| Social & Life | [X (Twitter)](.memory/entities/x_api.md) | Public post search, timelines, trends, and news | Own Key |
+| Social & Life | [McDonald's China](.memory/entities/mcdonalds_china_api.md) | Store delivery, menus, coupons, and ordering | Own Key |
+
 ## Make it yours
 
-Fork or clone this repository and replace the contents of `.memory/` with your own. The structure stays; the memories become yours. Then wake it up — any agent that can read and write a Git repository can use it.
+Fork or clone this repo and replace `.memory/` with your own notes. Keep the layout, swap the content, and connect any agent that can read and write Git.
 
-- The design story: [I Skipped OpenClaw but Stole Its Soul](https://victor42.eth.limo/post-en/personal-memory-system-for-any-agent)
+- Design backstory: [I Skipped OpenClaw but Stole Its Soul](https://victor42.eth.limo/post-en/personal-memory-system-for-any-agent)
 - One-paste cloud bootstrap: [initialization prompt](https://gist.github.com/greenzorro/95768e2096b02f89020fcfcc445472d4)
 
 ---

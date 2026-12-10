@@ -3,7 +3,7 @@ id: "mem-20260416-arx1"
 type: "entity"
 env: "cloud"
 confidence: "high"
-tags: ["arxiv", "academic", "paper", "pdf", "search", "full-text"]
+tags: ["arxiv", "academic", "paper", "pdf", "search", "full-text", "数据源"]
 ---
 
 # ArXiv 论文搜索与全文获取

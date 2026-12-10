@@ -64,6 +64,7 @@ You must classify the memory into exactly ONE of the following types and save it
 * **Definition**: System-level nouns, architectural concepts, or agent definitions. NEVER project-level variables.
 * **Target Folder**: `.memory/entities/`
 * **Example**: "agent-workspace (The persistent memory monorepo)", "Agent实例 (The compute node)".
+* **Data-source entities**: Any entity documenting an external API or data source MUST include `"数据源"` in `tags` (used as the selector for the README Built-in Data Sources table).
 
 ### Type 4: `correction`
 
