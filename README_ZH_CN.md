@@ -70,6 +70,7 @@ Fork 或 clone 这个仓库，把 `.memory/` 换成你自己的内容。目录�
 
 - 设计来龙去脉：[《我没玩 Openclaw，但把它的魂学来了》](https://victor42.eth.limo/post/personal-memory-system-for-any-agent)
 - 云端一键引导：[初始化指令](https://gist.github.com/greenzorro/95768e2096b02f89020fcfcc445472d4)
+- 姊妹项目：[open-agent-chatroom](https://github.com/greenzorro/open-agent-chatroom) — 专门存放长聊、随想与推导原话的纯文本对话存档与主题索引库（与记忆系统的行动规则分开维护）。
 
 ---
 

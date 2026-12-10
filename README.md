@@ -70,6 +70,7 @@ Fork or clone this repo and replace `.memory/` with your own notes. Keep the lay
 
 - Design backstory: [I Skipped OpenClaw but Stole Its Soul](https://victor42.eth.limo/post-en/personal-memory-system-for-any-agent)
 - One-paste cloud bootstrap: [initialization prompt](https://gist.github.com/greenzorro/95768e2096b02f89020fcfcc445472d4)
+- Sister repo: [open-agent-chatroom](https://github.com/greenzorro/open-agent-chatroom) — a plain-text dialogue archive and topic network for long-form chats, ideas, and verbatim dialogue history (kept separate from operational memory).
 
 ---
 
