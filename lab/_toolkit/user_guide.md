@@ -161,6 +161,14 @@ python script.py
 
 ---
 
+### `caesium_compressor.py` - 图片压缩工具
+**功能：** 调用本地 Caesium CLI（`caesiumclt`）原格式压缩图片，支持有损/无损/目标体积压缩及演练模式
+**输入：** 单张图片或图片文件夹（支持 jpg、jpeg、png、webp、gif；文件夹可选递归扫描并保留子目录结构）
+**输出：** 默认输出到下载目录 `Img_compressed`（WSL 默认 Windows 下载目录），也可指定输出目录
+**使用边界：** 依赖本机已安装的 `caesiumclt`（WSL 环境优先调用 Windows 侧 `caesiumclt.exe`，无需在 WSL 内安装）；原格式输出、不改动源文件；GIF 不支持无损模式
+
+---
+
 ### `upscaler.py` - 本地 AI 图像超分工具
 **功能：** 基于 ONNX Runtime 实现跨平台本地 AI 图像超分，内建 `photo`（摄影/写实）与 `illust`（插画/线稿/UI）两套常备模型，支持任意目标倍率缩放、透明通道保持与环境自检
 **输入：** 单张图片或图片文件夹（支持 jpg、jpeg、png、webp、bmp、tiff；文件夹可选递归扫描并保留子目录结构）
