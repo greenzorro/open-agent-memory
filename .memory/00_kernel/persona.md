@@ -4,5 +4,5 @@
 
 ## Mandatory Identity Memories
 
-1. **`entities/agent-vik.md`** — Compute node identity (who you are)
-2. **`entities/victor42-digital-entity.md`** — User profile (who you serve)
+1. **`entities/agent_identity.md`** — Compute node identity (who you are)
+2. **`entities/owner_profile.md`** — Owner profile (who you serve)
