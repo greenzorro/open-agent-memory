@@ -4,6 +4,86 @@
 
 A lightweight, platform-agnostic **memory system for AI agents**. It stores long-term memory as plain Markdown files in a Git repo, so your context stays yours across models, products, and sessions.
 
+```mermaid
+flowchart LR
+    subgraph S1["Claude Code (Home)"]
+        A1["Built-in Memory<br/>(Short-Term)"]:::homeNative
+    end
+    subgraph S2["Codex (Home)"]
+        A2["Built-in Memory<br/>(Short-Term)"]:::homeNative
+    end
+    subgraph S3["WorkBuddy (Work)"]
+        A3["Built-in Memory<br/>(Short-Term)"]:::workNative
+    end
+    subgraph S3B["DSH (Work)"]
+        A4["Built-in Memory<br/>(Short-Term)"]:::workNative
+    end
+
+    subgraph S4["Gemini (Cloud)"]
+        direction LR
+        B1["Built-in Memory<br/>(Short-Term)"]:::cloudNative
+        C1["Independent Memory<br/>(Long-Term)"]:::indep
+        B1 <--> C1
+    end
+    subgraph S5["Grok Bot (Cloud)"]
+        direction LR
+        B2["Built-in Memory<br/>(Short-Term)"]:::cloudNative
+        C2["Independent Memory<br/>(Long-Term)"]:::indep
+        B2 <--> C2
+    end
+    subgraph S6["Muse (Cloud)"]
+        direction LR
+        B3["Built-in Memory<br/>(Short-Term)"]:::cloudNative
+        C3["Independent Memory<br/>(Long-Term)"]:::indep
+        B3 <--> C3
+    end
+    subgraph S7["Doubao (Cloud)"]
+        direction LR
+        B4["Built-in Memory<br/>(Short-Term)"]:::cloudNative
+        C4["Independent Memory<br/>(Long-Term)"]:::indep
+        B4 <--> C4
+    end
+    subgraph S8["OpenClaw (Cloud)"]
+        direction LR
+        B5["Built-in Memory<br/>(Short-Term)"]:::cloudNative
+        C5["Independent Memory<br/>(Long-Term)"]:::indep
+        B5 <--> C5
+    end
+
+    HOME_REPO["Independent Memory (Long-Term)<br/>Shared Local (Home)"]:::indep
+    WORK_REPO["Independent Memory (Long-Term)<br/>Shared Local (Work)"]:::indep
+    GH["Independent Memory on GitHub (Long-Term)<br/>Single Source of Truth · Portable · Owned by You"]:::indepMain
+
+    A1 <--> HOME_REPO
+    A2 <--> HOME_REPO
+    A3 <--> WORK_REPO
+    A4 <--> WORK_REPO
+
+    HOME_REPO <-->|"Sync"| GH
+    WORK_REPO <-->|"Sync"| GH
+    C1 <-->|"Sync"| GH
+    C2 <-->|"Sync"| GH
+    C3 <-->|"Sync"| GH
+    C4 <-->|"Sync"| GH
+    C5 <-->|"Sync"| GH
+
+    classDef homeNative fill:#ffffff,stroke:#059669,color:#064e3b,stroke-width:1.4px;
+    classDef workNative fill:#ffffff,stroke:#4f46e5,color:#1e1b4b,stroke-width:1.4px;
+    classDef cloudNative fill:#ffffff,stroke:#ea580c,color:#431407,stroke-width:1.4px;
+    classDef indep fill:#fef3c7,stroke:#d97706,color:#451a03,stroke-width:1.6px;
+    classDef indepMain fill:#fef3c7,stroke:#d97706,color:#451a03,stroke-width:2.6px;
+
+    style S1 fill:#ecfdf5,stroke:#10b981,color:#064e3b
+    style S2 fill:#ecfdf5,stroke:#10b981,color:#064e3b
+    style S3 fill:#eef2ff,stroke:#6366f1,color:#1e1b4b
+    style S3B fill:#eef2ff,stroke:#6366f1,color:#1e1b4b
+    style S4 fill:#fff7ed,stroke:#f97316,color:#431407
+    style S5 fill:#fff7ed,stroke:#f97316,color:#431407
+    style S6 fill:#fff7ed,stroke:#f97316,color:#431407
+    style S7 fill:#fff7ed,stroke:#f97316,color:#431407
+    style S8 fill:#fff7ed,stroke:#f97316,color:#431407
+```
+
 ## Why memory
 
 Models keep getting smarter, but intelligence is not what makes an assistant *yours*. Reset the context or switch backends, and the model forgets you. What actually compounds — and no vendor can give you out of the box — is **memory about you**: your preferences, standards, projects, and habits. This repo turns that memory into a standalone plain-text asset you own and plug into any agent.

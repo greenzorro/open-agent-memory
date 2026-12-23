@@ -4,6 +4,86 @@
 
 这是一套轻量、不限平台的 **AI Agent 记忆系统**，用 Git 仓库里的纯 Markdown 文件存长期记忆，不随单个模型、产品或会话失效。
 
+```mermaid
+flowchart LR
+    subgraph S1["Claude Code（家）"]
+        A1["自带记忆（短期）"]:::homeNative
+    end
+    subgraph S2["Codex（家）"]
+        A2["自带记忆（短期）"]:::homeNative
+    end
+    subgraph S3["WorkBuddy（公司）"]
+        A3["自带记忆（短期）"]:::workNative
+    end
+    subgraph S3B["DSH（公司）"]
+        A4["自带记忆（短期）"]:::workNative
+    end
+
+    subgraph S4["Gemini（云端）"]
+        direction LR
+        B1["自带记忆（短期）"]:::cloudNative
+        C1["独立记忆（长期）"]:::indep
+        B1 <--> C1
+    end
+    subgraph S5["Grok Bot（云端）"]
+        direction LR
+        B2["自带记忆（短期）"]:::cloudNative
+        C2["独立记忆（长期）"]:::indep
+        B2 <--> C2
+    end
+    subgraph S6["Muse（云端）"]
+        direction LR
+        B3["自带记忆（短期）"]:::cloudNative
+        C3["独立记忆（长期）"]:::indep
+        B3 <--> C3
+    end
+    subgraph S7["豆包（云端）"]
+        direction LR
+        B4["自带记忆（短期）"]:::cloudNative
+        C4["独立记忆（长期）"]:::indep
+        B4 <--> C4
+    end
+    subgraph S8["OpenClaw（云端）"]
+        direction LR
+        B5["自带记忆（短期）"]:::cloudNative
+        C5["独立记忆（长期）"]:::indep
+        B5 <--> C5
+    end
+
+    HOME_REPO["独立记忆（长期）<br/>本地共享（家）"]:::indep
+    WORK_REPO["独立记忆（长期）<br/>本地共享（公司）"]:::indep
+    GH["GitHub 独立记忆（长期）<br/>唯一真相源，随意迁移，数据主权归你"]:::indepMain
+
+    A1 <--> HOME_REPO
+    A2 <--> HOME_REPO
+    A3 <--> WORK_REPO
+    A4 <--> WORK_REPO
+
+    HOME_REPO <-->|"同步"| GH
+    WORK_REPO <-->|"同步"| GH
+    C1 <-->|"同步"| GH
+    C2 <-->|"同步"| GH
+    C3 <-->|"同步"| GH
+    C4 <-->|"同步"| GH
+    C5 <-->|"同步"| GH
+
+    classDef homeNative fill:#ffffff,stroke:#059669,color:#064e3b,stroke-width:1.4px;
+    classDef workNative fill:#ffffff,stroke:#4f46e5,color:#1e1b4b,stroke-width:1.4px;
+    classDef cloudNative fill:#ffffff,stroke:#ea580c,color:#431407,stroke-width:1.4px;
+    classDef indep fill:#fef3c7,stroke:#d97706,color:#451a03,stroke-width:1.6px;
+    classDef indepMain fill:#fef3c7,stroke:#d97706,color:#451a03,stroke-width:2.6px;
+
+    style S1 fill:#ecfdf5,stroke:#10b981,color:#064e3b
+    style S2 fill:#ecfdf5,stroke:#10b981,color:#064e3b
+    style S3 fill:#eef2ff,stroke:#6366f1,color:#1e1b4b
+    style S3B fill:#eef2ff,stroke:#6366f1,color:#1e1b4b
+    style S4 fill:#fff7ed,stroke:#f97316,color:#431407
+    style S5 fill:#fff7ed,stroke:#f97316,color:#431407
+    style S6 fill:#fff7ed,stroke:#f97316,color:#431407
+    style S7 fill:#fff7ed,stroke:#f97316,color:#431407
+    style S8 fill:#fff7ed,stroke:#f97316,color:#431407
+```
+
 ## 为什么是“记忆”
 
 模型越来越聪明，但真正让助手成为“你的”助手的，不是智商，而是它记住的关于你的事——你的偏好、标准、项目和做事习惯。上下文一清空、产品一换后端，模型就会忘掉这些。这个项目把这份记忆抽成一份独立资产：由你保存，随时插进下一个 Agent。
