@@ -100,7 +100,7 @@ async def create_chrome_browser(download_dir: Optional[str] = None, headless: bo
     return browser
 
 
-async def create_persistent_browser_context(user_data_dir: str, headless: bool = False, playwright_instance=None) -> Browser:
+async def create_persistent_browser_context(user_data_dir: str, headless: bool = False, playwright_instance=None, channel: Optional[str] = None) -> Browser:
     """
     创建持久化浏览器上下文，适合需要保持登录状态的场景
 
@@ -108,6 +108,7 @@ async def create_persistent_browser_context(user_data_dir: str, headless: bool =
         user_data_dir: 用户数据目录路径
         headless: 是否以无头模式运行
         playwright_instance: 现有的 playwright 实例（可选）
+        channel: 可选的浏览器渠道（如 "msedge"）；默认 None 沿用 Playwright 默认内核
 
     Returns:
         配置好的 Browser 实例（持久化上下文）
@@ -128,13 +129,17 @@ async def create_persistent_browser_context(user_data_dir: str, headless: bool =
     launch_args = DEFAULT_LAUNCH_ARGS.copy()
     launch_args.append('--user-agent=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36')
 
-    browser = await playwright.chromium.launch_persistent_context(
-        user_data_dir=user_data_dir,
-        headless=headless,
-        args=launch_args,
-        viewport={'width': 1440, 'height': 900},
-        ignore_https_errors=True
-    )
+    launch_options = {
+        'user_data_dir': user_data_dir,
+        'headless': headless,
+        'args': launch_args,
+        'viewport': {'width': 1440, 'height': 900},
+        'ignore_https_errors': True,
+    }
+    if channel:
+        launch_options['channel'] = channel
+
+    browser = await playwright.chromium.launch_persistent_context(**launch_options)
 
     return browser
 
@@ -188,10 +193,11 @@ class WebBrowserContext:
         ...     await navigate_to_url(page, 'https://example.com')
     """
 
-    def __init__(self, download_dir: Optional[str] = None, headless: bool = False, user_data_dir: Optional[str] = None):
+    def __init__(self, download_dir: Optional[str] = None, headless: bool = False, user_data_dir: Optional[str] = None, channel: Optional[str] = None):
         self.download_dir = download_dir
         self.headless = headless
         self.user_data_dir = user_data_dir
+        self.channel = channel
         self.browser = None
         self.page = None
         self.playwright = None
@@ -202,11 +208,19 @@ class WebBrowserContext:
 
         if self.user_data_dir:
             # 持久化上下文模式
-            self.browser = await create_persistent_browser_context(
-                self.user_data_dir,
-                self.headless,
-                self.playwright
-            )
+            if self.channel:
+                self.browser = await create_persistent_browser_context(
+                    self.user_data_dir,
+                    self.headless,
+                    self.playwright,
+                    channel=self.channel
+                )
+            else:
+                self.browser = await create_persistent_browser_context(
+                    self.user_data_dir,
+                    self.headless,
+                    self.playwright
+                )
             # 在持久化模式下，browser context 就是 browser 本身
             self.context = self.browser
             # 持久化上下文自带一个默认页面，但也可以创建新页面
