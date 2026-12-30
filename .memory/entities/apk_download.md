@@ -57,7 +57,3 @@ curl -L --max-redirs 10 \
 - 仅返回标准 APK，不支持 XAPK、OBB 等分包格式
 - 高频请求可能触发限流或人机验证
 - 非公开接口，APKPure 随时可能更改路由规则导致失效
-
-## 已验证可下载的应用
-
-com.tencent.mm（微信）、org.telegram.messenger（Telegram）、com.android.chrome（Chrome）、com.whatsapp、com.instagram.android、com.zhiliaoapp.musically（TikTok）、com.huawei.health（华为运动健康）

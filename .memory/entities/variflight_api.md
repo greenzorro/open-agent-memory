@@ -50,7 +50,7 @@ Body: {"endpoint": "端点名", "params": {...}}
 ## 使用注意
 
 ### 排序与鉴权
-- **`flights` 结果不按时刻排序**：实测首条 17:30、次条 19:30。问「最早/末班」必须自己按 `FlightDeptimePlanDate` 排序。
+- **`flights` 结果不按时刻排序**：问「最早/末班」必须自己按 `FlightDeptimePlanDate` 排序。
 - **401 的文案指向错误的头**：key 为空或缺失时返回 `API key is required. Send it in the X-API-Key header`，但实际只需 `X-VARIFLIGHT-KEY` 有值；先检查 header 是否为空（常见于环境变量未导出），不要照文案去加 `X-API-Key`（加了会变 422）；只有 `Invalid API key` 才是 Key 值本身不对。
 
 ### 参数编码

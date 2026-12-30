@@ -15,7 +15,7 @@ Victor42 现居杭州，是一个活跃于中国设计与技术社区的长期�
 | 平台 | 用户名 | 关键特征 |
 |------|--------|----------|
 | blog/博客 | victor42.eth.limo | 基于IPFS+ENS的分布式博客 |
-| 工具与子站 | victor42.work | 小玩意工具集合及子域站点（`skills`、`travel`、`album`、`playlist`、`uncountable`、`ui-size`、`world-plugs`、`llm-price`、`phrase-replacer` 等） |
+| 工具与子站 | victor42.work | 小玩意工具集合及子域站点（清单见 `victor42-work/data.json` 与 `.memory/entities/victor42-creation-universe.md`） |
 | GitHub | greenzorro / agent-vik | 个人开源仓库（Arctic Code Vault Contributor）与 Agent 协作仓库 |
 | X (Twitter) | @victor_cheng_42 | 高频思考、实战洞察与原子事实沉淀 |
 | 微信公众号 | Victor42 | 中文长文基准发布阵地 |

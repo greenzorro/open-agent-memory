@@ -45,7 +45,7 @@ tags: ["API", "travel", "数据源", "长途汽车", "大巴", "景区门票", "
 ## 与既有数据源分工
 - **长途汽车（专用主力）**: 唯一结构化公路客运查询接口（`/busResource`）
 - **景区与门票核验（辅助）**: 辅助旅行攻略景点深度调研（门票、开放时间、建议游玩时长）及每日行程阶段的门票/开放状态实时核验（`/sceneryResource`）
-- **机票（仅作低价发现辅助，禁作排班主力与排除依据）**: 权威全量计划时刻、直飞存在性核验、机型/经停、中转与舒适度以飞常准为主力（`.memory/entities/variflight_api.md`）；同程 `/flightResource` 仅用于开放式低价目的地探索（`lowPrice: true`）或粗略参考起步价（单次最多返回 40 条综合推荐且无分页，缺失机型、经停、多舱位报价与退改/行李规则，且存在支线直飞与优质中转漏飞，禁止用于判定“无直飞”或淘汰目的地）
+- **机票（仅作低价发现辅助，禁作排班主力与排除依据）**: 权威全量计划时刻、直飞存在性核验、机型/经停、中转与舒适度以飞常准为主力（`.memory/entities/variflight_api.md`）；同程 `/flightResource` 仅用于开放式低价目的地探索（`lowPrice: true`）或粗略参考起步价（存在样本截断与漏飞，细节见下方「使用注意」，禁止用于判定“无直飞”或淘汰目的地）
 - **火车票（仅作补充，不当主力）**: 余票与预售期以携程 SSR 为主力（`.memory/entities/train_query_ctrip.md`），同程 `/trainResource` 仅作兜底
 - **酒店（仅作初筛辅助，不当主力）**: 多酒店分房型价格、面积/含早/取消政策对比与导出通过 `hotel-comparer` 在携程详情页完成；同程 `/hotelResource` 仅提供酒店级起步价、设施、口碑标签与地标距离，不含分房型报价与房态
 
@@ -73,7 +73,7 @@ tags: ["API", "travel", "数据源", "长途汽车", "大巴", "景区门票", "
 import json
 import urllib.request
 
-API_KEY = "{your_api_key}"
+API_KEY = "{your_api_key}"  # 见「认证与配额边界」
 BASE_URL = "https://wx.17u.cn/skills/gateway/api/v1/gateway"
 
 def query_tongcheng(endpoint: str, params: dict) -> dict:

@@ -53,7 +53,7 @@ Body:
 
 成功时 HTTP 200，响应为 `{"jsonrpc":"2.0","id":1,"result":{"content":[{"type":"text","text":"<JSON字符串>"}]}}`，解析 `result.content[0].text` 即可得到业务 JSON。
 
-## 工具清单（共 4 个）
+## 工具清单
 
 | 工具名 | 作用 | 必填参数 | 常用可选参数 |
 |---|---|---|---|
@@ -81,7 +81,7 @@ import json
 import requests
 
 headers = {
-    "Authorization": "Bearer {your_api_key}",
+    "Authorization": "Bearer {your_api_key}",  # 见「认证」章节
     "Content-Type": "application/json",
     "Accept": "application/json, text/event-stream",
 }
